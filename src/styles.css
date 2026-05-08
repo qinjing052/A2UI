@@ -1,0 +1,773 @@
+/* 文件作用：
+ * 全局样式 + Tailwind 指令 + SDK token 配置。
+ * 其中 Tailwind 主要用于驱动 @a2ui-sdk/react 标准组件样式。
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg-soft: rgba(9, 18, 32, 0.8);
+  --surface: rgba(13, 24, 42, 0.78);
+  --surface-strong: rgba(16, 29, 50, 0.96);
+  --border: rgba(167, 196, 255, 0.14);
+  --border-strong: rgba(167, 196, 255, 0.24);
+  --text: #eef4ff;
+  --muted: #98abc9;
+  --accent: #77dff6;
+  --accent-strong: #6de7b9;
+  --accent-warm: #f7b267;
+  --danger: #ff7d95;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(109, 231, 185, 0.18), transparent 34%),
+    radial-gradient(circle at top right, rgba(119, 223, 246, 0.16), transparent 30%),
+    linear-gradient(160deg, #050b14 0%, #07111f 45%, #091a30 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.topbar-subtitle {
+  max-width: 72ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.eyebrow,
+.section-label,
+.a2ui-eyebrow,
+.a2ui-hero__eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.topbar-badges,
+.scenario-list,
+.tag-row,
+.a2ui-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.pill-accent {
+  border-color: rgba(109, 231, 185, 0.24);
+  background: rgba(109, 231, 185, 0.08);
+}
+
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.status-card,
+.protocol-card {
+  border: 1px solid rgba(167, 196, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.status-card {
+  padding: 16px 18px;
+  border-radius: 20px;
+}
+
+.status-card span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.status-card strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.status-card small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(360px, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* 订餐页：左侧输入区更窄，右侧输出区更宽 */
+.workspace--canteen {
+  grid-template-columns: minmax(320px, 0.75fr) minmax(0, 1.85fr);
+}
+
+.surface-panel,
+.panel-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(15, 25, 45, 0.92), rgba(10, 18, 33, 0.85));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.surface-panel {
+  border-radius: 28px;
+  padding: 22px;
+}
+
+.surface-header,
+.panel-title-row,
+.a2ui-card__header,
+.a2ui-page__header,
+.result-card__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.surface-header {
+  margin-bottom: 18px;
+}
+
+.surface-header h2,
+.panel-card h3,
+.a2ui-hero h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+
+.surface-description,
+.hint-text,
+.error-text,
+.a2ui-card__body p,
+.a2ui-subtitle,
+.result-note,
+.event-item p,
+.timeline-item p,
+.catalog-item span {
+  color: var(--muted);
+}
+
+.surface-frame {
+  min-height: 780px;
+  padding: 20px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(109, 231, 185, 0.08), transparent 24%),
+    linear-gradient(180deg, rgba(7, 13, 24, 0.42), rgba(6, 10, 18, 0.76));
+  border: 1px solid rgba(167, 196, 255, 0.08);
+}
+
+/* SDK 输出区 token 作用域：只影响标准协议组件，不污染左侧业务面板。 */
+.a2ui-sdk-surface {
+  --sdk-background: 218 46% 9%;
+  --sdk-foreground: 214 72% 93%;
+  --sdk-card: 217 47% 15%;
+  --sdk-card-foreground: 214 72% 93%;
+  --sdk-popover: 217 47% 15%;
+  --sdk-popover-foreground: 214 72% 93%;
+  --sdk-primary: 163 58% 59%;
+  --sdk-primary-foreground: 165 68% 11%;
+  --sdk-secondary: 216 28% 24%;
+  --sdk-secondary-foreground: 214 72% 93%;
+  --sdk-muted: 216 26% 20%;
+  --sdk-muted-foreground: 216 22% 72%;
+  --sdk-accent: 198 84% 62%;
+  --sdk-accent-foreground: 211 68% 11%;
+  --sdk-destructive: 350 78% 63%;
+  --sdk-destructive-foreground: 210 40% 98%;
+  --sdk-border: 216 27% 32%;
+  --sdk-input: 216 27% 31%;
+  --sdk-ring: 163 58% 59%;
+  color: hsl(var(--sdk-foreground));
+}
+
+/* 企业中台风：强调秩序感和信息密度，弱化花哨效果。 */
+.a2ui-sdk-surface [data-slot="card"] {
+  border-radius: 12px;
+  border-color: hsl(var(--sdk-border) / 0.9);
+  box-shadow: 0 1px 0 hsl(var(--sdk-border) / 0.42), 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.a2ui-sdk-surface [data-slot="card-content"] {
+  padding: 14px 16px;
+}
+
+.a2ui-sdk-surface [data-slot="button"] {
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 0 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.a2ui-sdk-surface [data-slot="button"][data-variant="outline"] {
+  background: hsl(var(--sdk-secondary) / 0.35);
+  border-color: hsl(var(--sdk-border) / 0.95);
+  color: hsl(var(--sdk-foreground));
+}
+
+.a2ui-sdk-surface [data-slot="button"][data-variant="default"] {
+  box-shadow: 0 0 0 1px hsl(var(--sdk-primary) / 0.2) inset, 0 8px 18px hsl(var(--sdk-primary) / 0.2);
+}
+
+.a2ui-sdk-surface [data-slot="button"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.a2ui-sdk-surface [data-slot="button"]:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.a2ui-sdk-surface .text-3xl {
+  font-size: 1.65rem;
+  line-height: 1.18;
+}
+
+.a2ui-sdk-surface .text-xl {
+  font-size: 1.25rem;
+}
+
+.a2ui-sdk-surface .text-base {
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.a2ui-sdk-surface .text-sm {
+  font-size: 0.86rem;
+}
+
+.a2ui-sdk-surface .gap-6 {
+  gap: 14px;
+}
+
+.a2ui-sdk-surface .py-6 {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* SDK v0.4 输出中包含 h-auto! 这种 important 语法类，手动补一条兜底。 */
+@layer utilities {
+  .h-auto\! {
+    height: auto !important;
+  }
+}
+
+.side-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.panel-card {
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.scenario-chip,
+.ghost-button,
+.a2ui-button {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.scenario-chip {
+  padding: 10px 14px;
+}
+
+.scenario-chip:hover,
+.ghost-button:hover,
+.a2ui-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(119, 223, 246, 0.35);
+}
+
+.scenario-chip.is-active,
+.a2ui-button.tone-primary {
+  background: linear-gradient(135deg, rgba(119, 223, 246, 0.2), rgba(109, 231, 185, 0.2));
+  border-color: rgba(119, 223, 246, 0.42);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.json-editor {
+  width: 100%;
+  min-height: 360px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(4, 9, 17, 0.72);
+  color: #eaf3ff;
+  font-family: "SFMono-Regular", "Menlo", "Monaco", Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.catalog-list,
+.event-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.catalog-item,
+.event-item,
+.timeline-item,
+.result-card,
+.metric,
+.field {
+  border: 1px solid rgba(167, 196, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.catalog-item,
+.event-item {
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.catalog-item strong,
+.event-item strong,
+.timeline-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.event-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.error-text {
+  margin: 10px 0 0;
+  color: var(--danger);
+}
+
+.hint-text {
+  margin: 10px 0 0;
+}
+
+.protocol-card {
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.protocol-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.surface-frame :is(h1, h2, h3, h4, h5, p) {
+  margin-top: 0;
+}
+
+.a2ui-page {
+  display: grid;
+  gap: 18px;
+}
+
+.a2ui-page__header {
+  padding: 2px 2px 8px;
+  border-bottom: 1px solid rgba(167, 196, 255, 0.08);
+}
+
+.a2ui-page__mark {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(119, 223, 246, 0.08);
+  border: 1px solid rgba(119, 223, 246, 0.18);
+  letter-spacing: 0.18em;
+}
+
+.a2ui-flow {
+  display: grid;
+  gap: 16px;
+}
+
+.a2ui-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(247, 178, 103, 0.14), transparent 30%),
+    linear-gradient(135deg, rgba(109, 231, 185, 0.12), rgba(119, 223, 246, 0.08));
+  border: 1px solid rgba(167, 196, 255, 0.12);
+}
+
+.a2ui-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -50% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(119, 223, 246, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.a2ui-hero h3 {
+  font-size: clamp(1.8rem, 2.2vw, 3rem);
+  margin-bottom: 8px;
+}
+
+.a2ui-hero p {
+  max-width: 72ch;
+  color: #d7e6ff;
+}
+
+.a2ui-hero__actions {
+  margin-top: 18px;
+}
+
+.a2ui-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.a2ui-stack {
+  display: grid;
+}
+
+.a2ui-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(167, 196, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.a2ui-card__header {
+  margin-bottom: 14px;
+}
+
+.a2ui-card__body {
+  display: grid;
+  gap: 14px;
+}
+
+.a2ui-heading {
+  margin: 0;
+}
+
+.a2ui-text {
+  line-height: 1.6;
+}
+
+.a2ui-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  border: 1px solid transparent;
+}
+
+.tone-neutral {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(167, 196, 255, 0.12);
+}
+
+.tone-positive {
+  background: rgba(109, 231, 185, 0.12);
+  border-color: rgba(109, 231, 185, 0.18);
+}
+
+.tone-warning {
+  background: rgba(247, 178, 103, 0.14);
+  border-color: rgba(247, 178, 103, 0.2);
+}
+
+.tone-critical {
+  background: rgba(255, 125, 149, 0.14);
+  border-color: rgba(255, 125, 149, 0.2);
+}
+
+.a2ui-button-row {
+  align-items: center;
+}
+
+.a2ui-button {
+  padding: 10px 14px;
+}
+
+.a2ui-button.tone-ghost {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.field span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 196, 255, 0.14);
+  background: rgba(4, 9, 17, 0.72);
+  color: var(--text);
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric {
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.45rem;
+}
+
+.trend {
+  display: inline-flex;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.trend-up {
+  color: var(--accent-strong);
+}
+
+.trend-down {
+  color: var(--danger);
+}
+
+.result-list {
+  display: grid;
+  gap: 12px;
+}
+
+.result-card {
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.result-card__header h5 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.result-card__header p {
+  margin: 0;
+}
+
+.score {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(109, 231, 185, 0.12);
+  border: 1px solid rgba(109, 231, 185, 0.16);
+}
+
+.tag {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.timeline-time {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.code-block {
+  border-radius: 18px;
+  border: 1px solid rgba(167, 196, 255, 0.12);
+  overflow: hidden;
+  background: rgba(4, 9, 17, 0.72);
+}
+
+.code-block__label {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(167, 196, 255, 0.08);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #d9eaff;
+}
+
+.a2ui-divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid rgba(167, 196, 255, 0.12);
+}
+
+.a2ui-warning {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 125, 149, 0.2);
+  background: rgba(255, 125, 149, 0.08);
+  color: #ffd1db;
+}
+
+@media (max-width: 1280px) {
+  .status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .surface-frame {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .topbar,
+  .surface-header,
+  .panel-title-row,
+  .a2ui-card__header,
+  .a2ui-page__header,
+  .result-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metric-strip,
+  .a2ui-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+}
